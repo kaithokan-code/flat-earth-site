@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flat earth | owned by kaitho</title>
+  
+  <!-- Google Fonts: Space Grotesk (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050508',
+            charcoal: '#0c0d14',
+            slateDark: '#131520',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent: #00f0ff;
+      --accent-secondary: #10b981;
+      --accent-glow: rgba(0, 240, 255, 0.25);
+      --accent-border: rgba(0, 240, 255, 0.35);
+    }
+
+    /* Theme Variations controlled via Settings */
+    [data-theme="emerald"] {
+      --accent: #10b981;
+      --accent-secondary: #00f0ff;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --accent-border: rgba(16, 185, 129, 0.35);
+    }
+
+    [data-theme="gold"] {
+      --accent: #f59e0b;
+      --accent-secondary: #fbbf24;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --accent-border: rgba(245, 158, 11, 0.35);
+    }
+
+    [data-theme="crimson"] {
+      --accent: #f43f5e;
+      --accent-secondary: #fb7185;
+      --accent-glow: rgba(244, 63, 94, 0.25);
+      --accent-border: rgba(244, 63, 94, 0.35);
+    }
+
+    body {
+      background-color: #050508;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050508;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2235;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Dynamic Accent Utilities */
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+    .border-accent { border-color: var(--accent-border); }
+    
+    .glow-accent {
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    .hover-glow-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .hover-glow-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-border);
+      box-shadow: 0 12px 32px -8px var(--accent-glow);
+    }
+
+    /* Glassmorphism Surface */
+    .glass-panel {
+      background: rgba(14, 16, 26, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Animated Hero Gradient Title */
+    .hero-gradient-text {
+      background: linear-gradient(135deg, #ffffff 15%, var(--accent) 55%, var(--accent-secondary) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 7s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Orb Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(20px, -25px) scale(1.06); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    /* Page Transition Fade */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Reaction Pop Animation */
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .reaction-pop {
+      animation: popBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-white" data-theme="cyan">
+
+  <!-- Interactive Particle Background Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-75"></canvas>
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="fixed top-[-10%] left-[-5%] w-96 h-96 rounded-full pointer-events-none z-0 opacity-20 blur-3xl animate-float-slow" style="background: var(--accent);"></div>
+  <div class="fixed bottom-[-10%] right-[-5%] w-[28rem] h-[28rem] rounded-full pointer-events-none z-0 opacity-15 blur-3xl animate-float-slow" style="background: var(--accent-secondary); animation-delay: -4s;"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center border border-white/15 bg-white/5 group-hover:border-accent transition-all glow-accent">
+          <i data-lucide="compass" class="w-5 h-5 text-accent"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg tracking-tight text-white block leading-none">flat earth</span>
+          <span class="text-[11px] font-medium tracking-wider uppercase text-accent opacity-90">owned by kaitho</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/10">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+          <i data-lucide="home" class="w-4 h-4"></i> Home
+        </button>
+        <button onclick="navigateTo('photos')" data-nav="photos" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+          <i data-lucide="image" class="w-4 h-4"></i> Photos
+        </button>
+        <button onclick="navigateTo('papers')" data-nav="papers" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Papers
+        </button>
+        <button onclick="navigateTo('profile')" data-nav="profile" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+          <i data-lucide="user" class="w-4 h-4"></i> Profile
+        </button>
+        <button onclick="navigateTo('settings')" data-nav="settings" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4"></i> Settings
+        </button>
+      </nav>
+
+      <!-- User / Auth Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="headerAuthArea">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#08090f]/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i data-lucide="home" class="w-4 h-4"></i> Home
+      </button>
+      <button onclick="navigateTo('photos'); toggleMobileMenu()" data-nav="photos" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i data-lucide="image" class="w-4 h-4"></i> Photos Gallery
+      </button>
+      <button onclick="navigateTo('papers'); toggleMobileMenu()" data-nav="papers" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i data-lucide="file-text" class="w-4 h-4"></i> Research Papers
+      </button>
+      <button onclick="navigateTo('profile'); toggleMobileMenu()" data-nav="profile" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i data-lucide="user" class="w-4 h-4"></i> My Profile
+      </button>
+      <button onclick="navigateTo('settings'); toggleMobileMenu()" data-nav="settings" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i data-lucide="settings" class="w-4 h-4"></i> Settings
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== 1. HOME SECTION ==================== -->
+    <section id="section-home" class="page-section active space-y-12">
+      
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl glass-panel border border-white/10 p-8 sm:p-14 lg:p-20 text-center">
+        <!-- Owner Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-accent mb-6 glow-accent">
+          <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+          <span class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-accent">owned by kaitho</span>
+        </div>
+
+        <!-- Huge Main Title -->
+        <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight lowercase hero-gradient-text mb-6 select-none">
+          flat earth
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
+          Welcome to the official digital archive, visual gallery, and research hub of <strong class="text-white">flat earth</strong> — curated and <span class="text-accent font-medium">owned by kaitho</span>. Explore high-resolution photography, read published papers, create your profile, and share your reactions.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="navigateTo('photos')" class="px-7 py-3.5 rounded-2xl font-semibold text-sm text-obsidian bg-accent hover:opacity-90 transition-all flex items-center gap-2 glow-accent">
+            <i data-lucide="image" class="w-4 h-4"></i> Explore Photos
+          </button>
+          <button onclick="navigateTo('papers')" class="px-7 py-3.5 rounded-2xl font-semibold text-sm text-white bg-white/10 hover:bg-white/15 border border-white/15 transition-all flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-accent"></i> Read Papers
+          </button>
+          <button onclick="openAuthModal()" id="heroJoinBtn" class="px-7 py-3.5 rounded-2xl font-semibold text-sm text-slate-200 bg-transparent hover:bg-white/5 border border-white/15 transition-all flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4 text-accent"></i> Join / Login
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Hub Cards (Direct access from Home to everywhere) -->
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="layout-grid" class="w-5 h-5 text-accent"></i> Quick Navigation
+          </h2>
+          <span class="text-xs text-slate-400">Jump straight to any section</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card: Photos -->
+          <div onclick="navigateTo('photos')" class="cursor-pointer glass-panel rounded-2xl p-6 hover-glow-card group">
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-accent transition-colors">
+              <i data-lucide="camera" class="w-6 h-6 text-accent"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-1 flex items-center justify-between">
+              Photos Gallery
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-accent transition-colors"></i>
+            </h3>
+            <p class="text-sm text-slate-400">View curated visuals uploaded by kaitho and leave live reactions.</p>
+          </div>
+
+          <!-- Card: Papers -->
+          <div onclick="navigateTo('papers')" class="cursor-pointer glass-panel rounded-2xl p-6 hover-glow-card group">
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-accent transition-colors">
+              <i data-lucide="file-text" class="w-6 h-6 text-accent"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-1 flex items-center justify-between">
+              Research Papers
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-accent transition-colors"></i>
+            </h3>
+            <p class="text-sm text-slate-400">Read published documents, theories, field notes, and articles.</p>
+          </div>
+
+          <!-- Card: Profile & Login -->
+          <div onclick="navigateTo('profile')" class="cursor-pointer glass-panel rounded-2xl p-6 hover-glow-card group">
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-accent transition-colors">
+              <i data-lucide="user-check" class="w-6 h-6 text-accent"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-1 flex items-center justify-between">
+              Member Profile
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-accent transition-colors"></i>
+            </h3>
+            <p class="text-sm text-slate-400">Log in, create your custom profile badge, and track your reactions.</p>
+          </div>
+
+          <!-- Card: Settings -->
+          <div onclick="navigateTo('settings')" class="cursor-pointer glass-panel rounded-2xl p-6 hover-glow-card group">
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:border-accent transition-colors">
+              <i data-lucide="sliders" class="w-6 h-6 text-accent"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-1 flex items-center justify-between">
+              Site Settings
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-accent transition-colors"></i>
+            </h3>
+            <p class="text-sm text-slate-400">Switch accent colors, toggle animations, and configure Supabase keys.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Latest Highlights -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Latest Photo Preview -->
+        <div class="glass-panel rounded-3xl p-6 border border-white/10">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-accent"></i> Latest Photo Release
+            </h3>
+            <button onclick="navigateTo('photos')" class="text-xs font-semibold text-accent hover:underline">View All →</button>
+          </div>
+          <div id="homeFeaturedPhoto"></div>
+        </div>
+
+        <!-- Latest Paper Preview -->
+        <div class="glass-panel rounded-3xl p-6 border border-white/10">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="scroll-text" class="w-4 h-4 text-accent"></i> Latest Published Paper
+            </h3>
+            <button onclick="navigateTo('papers')" class="text-xs font-semibold text-accent hover:underline">View All →</button>
+          </div>
+          <div id="homeFeaturedPaper"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PHOTOS GALLERY SECTION ==================== -->
+    <section id="section-photos" class="page-section space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-6 rounded-3xl">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent">Visual Archive • owned by kaitho</span>
+          <h2 class="font-display text-3xl font-bold text-white mt-1">Photos Gallery</h2>
+          <p class="text-sm text-slate-400 mt-1">Click any reaction emoji below a photo to show your support.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="uploadPhotoBtn" onclick="handleOwnerAction('photo')" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-accent text-obsidian hover:opacity-90 transition-all flex items-center gap-2 glow-accent">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload Photo
+          </button>
+        </div>
+      </div>
+
+      <!-- Photos Grid -->
+      <div id="photosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. PAPERS & DOCUMENTS SECTION ==================== -->
+    <section id="section-papers" class="page-section space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-6 rounded-3xl">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent">Research & Publications • owned by kaitho</span>
+          <h2 class="font-display text-3xl font-bold text-white mt-1">Papers & Documents</h2>
+          <p class="text-sm text-slate-400 mt-1">Explore official papers, observations, and notes published by kaitho.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="uploadPaperBtn" onclick="handleOwnerAction('paper')" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-accent text-obsidian hover:opacity-90 transition-all flex items-center gap-2 glow-accent">
+            <i data-lucide="file-plus" class="w-4 h-4"></i> Publish Paper
+          </button>
+        </div>
+      </div>
+
+      <!-- Papers List -->
+      <div id="papersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROFILE & COMMUNITY SECTION ==================== -->
+    <section id="section-profile" class="page-section space-y-8">
+      <div id="profileContainer">
+        <!-- Dynamically renders Logged-In Profile Editor OR Guest Login Prompt -->
+      </div>
+    </section>
+
+    <!-- ==================== 5. SETTINGS SECTION ==================== -->
+    <section id="section-settings" class="page-section space-y-8">
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-accent">System Preferences</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-1">Settings & Deployment</h2>
+        <p class="text-sm text-slate-400 mt-1">Customize the appearance of <strong class="text-white">flat earth</strong> and view backend connection status.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Appearance & Theme Card -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
+          <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="palette" class="w-5 h-5 text-accent"></i> Theme & Animations
+          </h3>
+
+          <!-- Accent Color Picker -->
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-3">Black Theme + Accent Color</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button onclick="setAccentTheme('cyan')" class="theme-option p-3 rounded-2xl border border-white/10 bg-white/5 hover:border-cyan-400 flex flex-col items-center gap-2 transition-all" data-theme-btn="cyan">
+                <span class="w-6 h-6 rounded-full bg-[#00f0ff] shadow-[0_0_12px_#00f0ff]"></span>
+                <span class="text-xs font-semibold text-white">Cyber Cyan</span>
+              </button>
+              <button onclick="setAccentTheme('emerald')" class="theme-option p-3 rounded-2xl border border-white/10 bg-white/5 hover:border-emerald-400 flex flex-col items-center gap-2 transition-all" data-theme-btn="emerald">
+                <span class="w-6 h-6 rounded-full bg-[#10b981] shadow-[0_0_12px_#10b981]"></span>
+                <span class="text-xs font-semibold text-white">Emerald</span>
+              </button>
+              <button onclick="setAccentTheme('gold')" class="theme-option p-3 rounded-2xl border border-white/10 bg-white/5 hover:border-amber-400 flex flex-col items-center gap-2 transition-all" data-theme-btn="gold">
+                <span class="w-6 h-6 rounded-full bg-[#f59e0b] shadow-[0_0_12px_#f59e0b]"></span>
+                <span class="text-xs font-semibold text-white">Solar Gold</span>
+              </button>
+              <button onclick="setAccentTheme('crimson')" class="theme-option p-3 rounded-2xl border border-white/10 bg-white/5 hover:border-rose-400 flex flex-col items-center gap-2 transition-all" data-theme-btn="crimson">
+                <span class="w-6 h-6 rounded-full bg-[#f43f5e] shadow-[0_0_12px_#f43f5e]"></span>
+                <span class="text-xs font-semibold text-white">Crimson</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Animation Toggle -->
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div>
+              <p class="text-sm font-semibold text-white">Cosmic Particle Animations</p>
+              <p class="text-xs text-slate-400">Smooth animated constellation grid in the background</p>
+            </div>
+            <button id="toggleAnimBtn" onclick="toggleAnimations()" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent text-obsidian transition-all">
+              ON
+            </button>
+          </div>
+
+          <!-- Reset Demo Data -->
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div>
+              <p class="text-sm font-semibold text-white">Reset Local Demo Storage</p>
+              <p class="text-xs text-slate-400">Restore original sample photos, papers, and reactions</p>
+            </div>
+            <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500/30 transition-all">
+              Reset Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Supabase + Vercel Connection Guide Card -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl space-y-5">
+          <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="database" class="w-5 h-5 text-accent"></i> Supabase & Vercel Ready
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Currently running in <span class="text-accent font-semibold">Local Browser Mode</span> so all uploads, profiles, and reactions work immediately. When you deploy to <strong>GitHub + Vercel</strong>, plug in your Supabase keys below to test live cloud sync:
+          </p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Supabase Project URL</label>
+              <input type="text" id="supaUrlInput" placeholder="https://your-project.supabase.co" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Supabase Anon / Publishable Key</label>
+              <input type="password" id="supaKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+            </div>
+            <button onclick="saveSupabaseConfig()" class="w-full py-2.5 rounded-xl font-semibold text-sm bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all">
+              Save Connection Config
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 flex items-start gap-2.5">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span>Security Note: Never put your Supabase <code>service_role</code> secret key inside client-side HTML. Only use the public <code>anon</code> key with Row Level Security (RLS).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 glass-panel mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white text-lg">flat earth</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent px-3 py-1 rounded-full bg-white/5 border border-accent">
+          owned by kaitho
+        </span>
+      </div>
+      <p class="text-xs text-slate-400 text-center sm:text-right">
+        © <span id="yearSpan"></span> flat earth. All rights reserved. Designed & owned by kaitho.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Auth Modal (Login / Sign Up / Quick Owner Login) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-8 border border-white/15 relative animate-[fadeSlideUp_0.25s_ease]">
+      <button onclick="closeModal('authModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-accent">flat earth community</span>
+        <h3 class="font-display text-2xl font-bold text-white mt-1" id="authModalTitle">Welcome Back</h3>
+        <p class="text-xs text-slate-400 mt-1">Sign in to customize your profile and save reactions.</p>
+      </div>
+
+      <!-- Quick Owner Login Banner for kaitho -->
+      <div class="mb-6 p-3.5 rounded-2xl bg-white/5 border border-accent flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-white">Are you kaitho (Owner)?</p>
+          <p class="text-[11px] text-slate-400">Unlock Photo & Paper uploads instantly</p>
+        </div>
+        <button onclick="loginAsOwner()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-accent text-obsidian hover:opacity-90 shrink-0">
+          Owner Login
+        </button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Display Name / Username</label>
+          <input type="text" id="authUsername" required placeholder="e.g., HorizonExplorer" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Short Bio (Optional)</label>
+          <input type="text" id="authBio" placeholder="Observer & researcher..." class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm bg-accent text-obsidian hover:opacity-90 transition-all glow-accent">
+          Continue to Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Photo Modal (Owner: kaitho) -->
+  <div id="uploadPhotoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-white/15 relative">
+      <button onclick="closeModal('uploadPhotoModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="text-xs font-semibold uppercase tracking-wider text-accent">Owner Upload • kaitho</span>
+      <h3 class="font-display text-2xl font-bold text-white mt-1 mb-5">Upload New Photo</h3>
+
+      <form onsubmit="submitNewPhoto(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Photo Title</label>
+          <input type="text" id="photoTitleInput" required placeholder="e.g., High Altitude Horizon Observation" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Choose Image File (or paste URL below)</label>
+          <input type="file" id="photoFileInput" accept="image/*" class="w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Or Image URL</label>
+          <input type="url" id="photoUrlInput" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Caption / Description</label>
+          <textarea id="photoCaptionInput" rows="3" required placeholder="Describe what this photograph captures..." class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm bg-accent text-obsidian hover:opacity-90 transition-all glow-accent">
+          Publish Photo to Gallery
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Paper Modal (Owner: kaitho) -->
+  <div id="uploadPaperModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-white/15 relative">
+      <button onclick="closeModal('uploadPaperModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="text-xs font-semibold uppercase tracking-wider text-accent">Owner Publication • kaitho</span>
+      <h3 class="font-display text-2xl font-bold text-white mt-1 mb-5">Publish Research Paper</h3>
+
+      <form onsubmit="submitNewPaper(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Paper Title</label>
+          <input type="text" id="paperTitleInput" required placeholder="e.g., Optical Refraction Across Long-Distance Water Surfaces" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Category Tag</label>
+          <select id="paperCategoryInput" class="w-full px-4 py-2.5 rounded-xl bg-black/80 border border-white/15 text-sm text-white focus:outline-none focus:border-accent">
+            <option value="Field Observation">Field Observation</option>
+            <option value="Optics & Perspective">Optics & Perspective</option>
+            <option value="Cartography">Cartography</option>
+            <option value="Atmospheric Study">Atmospheric Study</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Abstract / Summary</label>
+          <textarea id="paperSummaryInput" rows="2" required placeholder="Brief summary shown on the paper card..." class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Full Paper Content</label>
+          <textarea id="paperContentInput" rows="5" required placeholder="Write the full research notes or article content here..." class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm bg-accent text-obsidian hover:opacity-90 transition-all glow-accent">
+          Publish Paper
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Paper Reader / Photo Lightbox Modal -->
+  <div id="viewerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-6 sm:p-8 border border-white/15 relative">
+      <button onclick="closeModal('viewerModal')" class="sticky top-0 float-right p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="viewerContent" class="clear-both"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-panel px-5 py-3.5 rounded-2xl border border-accent glow-accent flex items-center gap-3 text-sm font-medium text-white shadow-2xl">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-accent"></i>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * DATA LAYER & SUPABASE-READY ARCHITECTURE
+     * Designed for 'flat earth' (owned by kaitho).
+     * Currently persists in localStorage; structured to swap cleanly with
+     * Supabase tables (`photos`, `papers`, `profiles`, `reactions`).
+     * ============================================================================
+     */
+
+    const STORAGE_KEYS = {
+      PHOTOS: 'flatearth_photos_v1',
+      PAPERS: 'flatearth_papers_v1',
+      USER: 'flatearth_user_v1',
+      USER_REACTIONS: 'flatearth_user_reactions_v1',
+      SETTINGS: 'flatearth_settings_v1'
+    };
+
+    // Initial Seed Data owned by kaitho
+    const DEFAULT_PHOTOS = [
+      {
+        id: 'photo-1',
+        title: 'Endless Horizon Over Calm Ocean',
+        caption: 'Captured at 32,000 ft showing a completely level horizon line stretching 180 degrees with zero measurable curvature.',
+        imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+        author: 'kaitho',
+        date: '2026-12-10',
+        reactions: { heart: 42, fire: 19, mindblown: 27 }
+      },
+      {
+        id: 'photo-2',
+        title: 'Crepuscular Sun Rays Through Cloud Deck',
+        caption: 'Diverging sunbeams geometry demonstrating localized solar altitude rather than parallel rays from 93 million miles away.',
+        imageUrl: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1000&q=80',
+        author: 'kaitho',
+        date: '2026-12-06',
+        reactions: { heart: 64, fire: 31, mindblown: 48 }
+      },
+      {
+        id: 'photo-3',
+        title: 'Night Sky Star Trails & Polaris Alignment',
+        caption: 'Long-exposure northern sky rotation centered precisely around stationary Polaris.',
+        imageUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
+        author: 'kaitho',
+        date: '2026-11-28',
+        reactions: { heart: 89, fire: 45, mindblown: 53 }
+      }
+    ];
+
+    const DEFAULT_PAPERS = [
+      {
+        id: 'paper-1',
+        title: 'Long-Distance Laser & Optical Line-of-Sight Observations Across Still Water',
+        category: 'Field Observation',
+        summary: 'A comprehensive log of infrared and P1000 zoom tests conducted across 45 km of calm bay water, comparing expected geometric drop against real visual results.',
+        content: `1. INTRODUCTION\nOver the past twelve months, field measurements were conducted across open calm water basins under clear atmospheric conditions.\n\n2. METHODOLOGY\nUsing a calibrated tripod mounted 1.5 meters above sea level, distant shoreline structures at 38 km and 45 km were recorded using high-magnification optical lenses.\n\n3. FINDINGS\nAccording to standard spherical trigonometry (8 inches per mile squared), targets at 45 km should sit more than 140 meters below the geometric horizon. However, the entire base structure remained clearly visible above the waterline.\n\n4. CONCLUSION\nThese repeatable visual records invite deeper empirical study into atmospheric lensing, perspective limits, and true terrestrial geometry.\n\n— Published by kaitho (flat earth archive)`,
+        author: 'kaitho',
+        date: '2026-12-11',
+        reactions: { heart: 51, fire: 28, mindblown: 39 }
+      },
+      {
+        id: 'paper-2',
+        title: 'Perspective Vanishing Points & Sun Convergence Geometry',
+        category: 'Optics & Perspective',
+        summary: 'Analyzing why distant objects and celestial luminaries appear to set into the horizon plane due to angular resolution limits.',
+        content: `1. ANGULAR RESOLUTION\nThe human eye and optical sensors resolve objects down to roughly 1 arcminute. As an object moves parallel to a flat plane away from an observer, its apparent elevation angle decreases asymptotically toward eye level.\n\n2. LOCAL SOLAR ALTITUDE\nBy measuring shadow angles across multiple latitudes simultaneously at solar noon, triangulation consistently points to a local light source operating above the earth plane.\n\n— Published by kaitho (flat earth archive)`,
+        author: 'kaitho',
+        date: '2026-12-02',
+        reactions: { heart: 37, fire: 22, mindblown: 30 }
+      }
+    ];
+
+    // State Accessors
+    function getPhotos() {
+      const data = localStorage.getItem(STORAGE_KEYS.PHOTOS);
+      if (!data) {
+        localStorage.setItem(STORAGE_KEYS.PHOTOS, JSON.stringify(DEFAULT_PHOTOS));
+        return DEFAULT_PHOTOS;
+      }
+      return JSON.parse(data);
+    }
+
+    function savePhotos(photos) {
+      localStorage.setItem(STORAGE_KEYS.PHOTOS, JSON.stringify(photos));
+    }
+
+    function getPapers() {
+      const data = localStorage.getItem(STORAGE_KEYS.PAPERS);
+      if (!data) {
+        localStorage.setItem(STORAGE_KEYS.PAPERS, JSON.stringify(DEFAULT_PAPERS));
+        return DEFAULT_PAPERS;
+      }
+      return JSON.parse(data);
+    }
+
+    function savePapers(papers) {
+      localStorage.setItem(STORAGE_KEYS.PAPERS, JSON.stringify(papers));
+    }
+
+    function getCurrentUser() {
+      const data = localStorage.getItem(STORAGE_KEYS.USER);
+      return data ? JSON.parse(data) : null;
+    }
+
+    function setCurrentUser(user) {
+      if (user) {
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.USER);
+      }
+      updateAuthUI();
+    }
+
+    function getUserReactions() {
+      const data = localStorage.getItem(STORAGE_KEYS.USER_REACTIONS);
+      return data ? JSON.parse(data) : {};
+    }
+
+    function saveUserReactions(map) {
+      localStorage.setItem(STORAGE_KEYS.USER_REACTIONS, JSON.stringify(map));
+    }
+
+    function getSettings() {
+      const data = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+      return data ? JSON.parse(data) : { theme: 'cyan', animations: true, supaUrl: '', supaKey: '' };
+    }
+
+    function saveSettings(settings) {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGATION & UI RENDERING
+     * ============================================================================
+     */
+    let currentSection = 'home';
+
+    function navigateTo(sectionId) {
+      currentSection = sectionId;
+
+      // Toggle sections
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`section-${sectionId}`);
+      if (target) target.classList.add('active');
+
+      // Highlight active nav button
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('bg-white/10', 'text-accent', 'border', 'border-white/10');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-white/10', 'text-accent', 'border', 'border-white/10');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      // Refresh dynamic views
+      if (sectionId === 'home') renderHomeHighlights();
+      if (sectionId === 'photos') renderPhotos();
+      if (sectionId === 'papers') renderPapers();
+      if (sectionId === 'profile') renderProfileSection();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    /**
+     * ============================================================================
+     * AUTHENTICATION & PROFILE MANAGEMENT
+     * ============================================================================
+     */
+    function openAuthModal() {
+      openModal('authModal');
+    }
+
+    function loginAsOwner() {
+      const ownerUser = {
+        username: 'kaitho',
+        email: 'kaitho@flatearth.site',
+        bio: 'Founder & Owner of flat earth. Researcher, observer & archivist.',
+        isOwner: true,
+        avatarColor: '#00f0ff',
+        joinedAt: '2026-01-01'
+      };
+      setCurrentUser(ownerUser);
+      closeModal('authModal');
+      showToast('Logged in as Owner: kaitho');
+      if (currentSection === 'profile') renderProfileSection();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const bio = document.getElementById('authBio').value.trim() || 'Member of the flat earth community.';
+      const isOwner = username.toLowerCase() === 'kaitho';
+
+      const user = {
+        username,
+        email,
+        bio,
+        isOwner,
+        avatarColor: isOwner ? '#00f0ff' : '#10b981',
+        joinedAt: new Date().toISOString().split('T')[0]
+      };
+
+      setCurrentUser(user);
+      closeModal('authModal');
+      showToast(`Welcome, ${username}!`);
+      if (currentSection === 'profile') renderProfileSection();
+    }
+
+    function logoutUser() {
+      setCurrentUser(null);
+      showToast('Signed out successfully');
+      if (currentSection === 'profile') renderProfileSection();
+    }
+
+    function updateAuthUI() {
+      const user = getCurrentUser();
+      const headerArea = document.getElementById('headerAuthArea');
+      const heroJoinBtn = document.getElementById('heroJoinBtn');
+
+      if (user) {
+        headerArea.innerHTML = `
+          <button onclick="navigateTo('profile')" class="flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 transition-all">
+            <span class="w-7 h-7 rounded-xl flex items-center justify-center font-display font-bold text-xs text-obsidian" style="background: ${user.avatarColor || 'var(--accent)'}">
+              ${user.username.charAt(0).toUpperCase()}
+            </span>
+            <span class="text-xs font-semibold text-white">${user.username}</span>
+            ${user.isOwner ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-accent/20 text-accent font-bold">OWNER</span>' : ''}
+          </button>
+        `;
+        if (heroJoinBtn) {
+          heroJoinBtn.innerHTML = `<i data-lucide="user" class="w-4 h-4 text-accent"></i> My Profile (${user.username})`;
+          heroJoinBtn.onclick = () => navigateTo('profile');
+        }
+      } else {
+        headerArea.innerHTML = `
+          <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent text-obsidian hover:opacity-90 transition-all glow-accent">
+            Login / Sign Up
+          </button>
+        `;
+        if (heroJoinBtn) {
+          heroJoinBtn.innerHTML = `<i data-lucide="user-plus" class="w-4 h-4 text-accent"></i> Join / Login`;
+          heroJoinBtn.onclick = () => openAuthModal();
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function renderProfileSection() {
+      const container = document.getElementById('profileContainer');
+      const user = getCurrentUser();
+      const userReactions = getUserReactions();
+      const totalReacted = Object.values(userReactions).filter(Boolean).length;
+
+      if (!user) {
+        container.innerHTML = `
+          <div class="glass-panel rounded-3xl p-10 text-center max-w-xl mx-auto space-y-5">
+            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-accent mx-auto flex items-center justify-center glow-accent">
+              <i data-lucide="user-circle" class="w-8 h-8 text-accent"></i>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-white">Create Your flat earth Profile</h2>
+            <p class="text-sm text-slate-400">
+              Sign in as a community member to customize your profile badge and track your reactions — or sign in as <strong class="text-white">kaitho</strong> to upload new Photos & Papers.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="openAuthModal()" class="px-6 py-3 rounded-2xl font-bold text-sm bg-accent text-obsidian hover:opacity-90 glow-accent">
+                Login / Create Profile
+              </button>
+              <button onclick="loginAsOwner()" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-white/10 text-white border border-white/15 hover:bg-white/15">
+                Quick Owner Login (kaitho)
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Profile Identity Card -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 text-center space-y-4">
+            <div class="w-24 h-24 rounded-3xl mx-auto flex items-center justify-center font-display font-extrabold text-4xl text-obsidian shadow-2xl" style="background: ${user.avatarColor || 'var(--accent)'}">
+              ${user.username.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div class="flex items-center justify-center gap-2">
+                <h2 class="font-display text-2xl font-bold text-white">${user.username}</h2>
+                ${user.isOwner ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-accent text-obsidian">Owner</span>' : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-white/10 text-slate-300">Member</span>'}
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${user.email}</p>
+            </div>
+            <p class="text-sm text-slate-300 bg-white/5 p-3.5 rounded-2xl border border-white/5">${user.bio}</p>
+            
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                <span class="block font-display text-xl font-bold text-accent">${totalReacted}</span>
+                <span class="text-[11px] text-slate-400">Reactions Given</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                <span class="block font-display text-xl font-bold text-white">${user.isOwner ? 'Admin' : 'Reader'}</span>
+                <span class="text-[11px] text-slate-400">Role Status</span>
+              </div>
+            </div>
+
+            <button onclick="logoutUser()" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-all">
+              Sign Out
+            </button>
+          </div>
+
+          <!-- Edit Profile Form -->
+          <div class="lg:col-span-2 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
+            <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="edit-3" class="w-5 h-5 text-accent"></i> Customize Profile
+            </h3>
+            <form onsubmit="saveProfileUpdates(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Display Name</label>
+                  <input type="text" id="editProfileName" value="${user.username}" required class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-accent" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Avatar Badge Color</label>
+                  <div class="flex items-center gap-2.5 pt-1">
+                    ${['#00f0ff', '#10b981', '#f59e0b', '#f43f5e', '#a855f7'].map(color => `
+                      <button type="button" onclick="selectAvatarColor('${color}')" class="w-8 h-8 rounded-xl border-2 ${user.avatarColor === color ? 'border-white scale-110' : 'border-transparent'} transition-all" style="background: ${color}"></button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">About / Bio</label>
+                <textarea id="editProfileBio" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-accent">${user.bio}</textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl font-bold text-sm bg-accent text-obsidian hover:opacity-90 transition-all glow-accent">
+                Save Profile Changes
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function selectAvatarColor(color) {
+      const user = getCurrentUser();
+      if (!user) return;
+      user.avatarColor = color;
+      setCurrentUser(user);
+      renderProfileSection();
+    }
+
+    function saveProfileUpdates(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.username = document.getElementById('editProfileName').value.trim();
+      user.bio = document.getElementById('editProfileBio').value.trim();
+      if (user.username.toLowerCase() === 'kaitho') user.isOwner = true;
+      setCurrentUser(user);
+      renderProfileSection();
+      showToast('Profile updated!');
+    }
+
+    /**
+     * ============================================================================
+     * REACTIONS ENGINE (Interactive Emoji Reactions for Photos & Papers)
+     * ============================================================================
+     */
+    function toggleReaction(type, itemId, reactionKey, btnEl) {
+      const userReactions = getUserReactions();
+      const compositeKey = `${type}_${itemId}_${reactionKey}`;
+      const alreadyReacted = !!userReactions[compositeKey];
+
+      if (type === 'photo') {
+        const photos = getPhotos();
+        const item = photos.find(p => p.id === itemId);
+        if (item) {
+          item.reactions[reactionKey] = Math.max(0, (item.reactions[reactionKey] || 0) + (alreadyReacted ? -1 : 1));
+          savePhotos(photos);
+        }
+      } else if (type === 'paper') {
+        const papers = getPapers();
+        const item = papers.find(p => p.id === itemId);
+        if (item) {
+          item.reactions[reactionKey] = Math.max(0, (item.reactions[reactionKey] || 0) + (alreadyReacted ? -1 : 1));
+          savePapers(papers);
+        }
+      }
+
+      userReactions[compositeKey] = !alreadyReacted;
+      saveUserReactions(userReactions);
+
+      if (btnEl) {
+        btnEl.classList.remove('reaction-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('reaction-pop');
+      }
+
+      if (currentSection === 'photos') renderPhotos();
+      if (currentSection === 'papers') renderPapers();
+      if (currentSection === 'home') renderHomeHighlights();
+    }
+
+    function buildReactionBar(type, item) {
+      const userReactions = getUserReactions();
+      const emojis = [
+        { key: 'heart', icon: '❤️', label: 'Like' },
+        { key: 'fire', icon: '🔥', label: 'Fire' },
+        { key: 'mindblown', icon: '🤯', label: 'Mindblown' }
+      ];
+
+      return `
+        <div class="flex items-center gap-2 flex-wrap">
+          ${emojis.map(em => {
+            const active = !!userReactions[`${type}_${item.id}_${em.key}`];
+            const count = item.reactions?.[em.key] || 0;
+            return `
+              <button onclick="toggleReaction('${type}', '${item.id}', '${em.key}', this)"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all ${
+                  active
+                    ? 'bg-accent/20 border-accent text-white glow-accent'
+                    : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                }">
+                <span>${em.icon}</span>
+                <span>${count}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * PHOTOS & PAPERS RENDERING + OWNER UPLOADS
+     * ============================================================================
+     */
+    function handleOwnerAction(kind) {
+      const user = getCurrentUser();
+      if (!user || !user.isOwner) {
+        showToast('Only owner "kaitho" can upload. Use Quick Owner Login!');
+        openAuthModal();
+        return;
+      }
+      if (kind === 'photo') openModal('uploadPhotoModal');
+      if (kind === 'paper') openModal('uploadPaperModal');
+    }
+
+    function submitNewPhoto(e) {
+      e.preventDefault();
+      const title = document.getElementById('photoTitleInput').value.trim();
+      const caption = document.getElementById('photoCaptionInput').value.trim();
+      const urlInput = document.getElementById('photoUrlInput').value.trim();
+      const fileInput = document.getElementById('photoFileInput');
+
+      const finalizeSave = (finalImageUrl) => {
+        const photos = getPhotos();
+        photos.unshift({
+          id: 'photo-' + Date.now(),
+          title,
+          caption,
+          imageUrl: finalImageUrl,
+          author: 'kaitho',
+          date: new Date().toISOString().split('T')[0],
+          reactions: { heart: 1, fire: 0, mindblown: 0 }
+        });
+        savePhotos(photos);
+        closeModal('uploadPhotoModal');
+        e.target.reset();
+        renderPhotos();
+        showToast('New photo published to flat earth!');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          finalizeSave(evt.target.result);
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput) {
+        finalizeSave(urlInput);
+      } else {
+        finalizeSave('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80');
+      }
+    }
+
+    function renderPhotos() {
+      const grid = document.getElementById('photosGrid');
+      const photos = getPhotos();
+
+      grid.innerHTML = photos.map(photo => `
+        <article class="glass-panel rounded-3xl overflow-hidden border border-white/10 hover-glow-card flex flex-col">
+          <div class="relative h-56 overflow-hidden cursor-pointer group" onclick="openPhotoLightbox('${photo.id}')">
+            <img src="${photo.imageUrl}" alt="${photo.title}" onerror="this.src='https://placehold.co/800x500/0c0d14/00f0ff?text=flat+earth'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-accent">
+              by ${photo.author}
+            </div>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                <span>${photo.date}</span>
+                <span>flat earth gallery</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">${photo.title}</h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">${photo.caption}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              ${buildReactionBar('photo', photo)}
+              <button onclick="openPhotoLightbox('${photo.id}')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white" title="Expand">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openPhotoLightbox(photoId) {
+      const photo = getPhotos().find(p => p.id === photoId);
+      if (!photo) return;
+      document.getElementById('viewerContent').innerHTML = `
+        <div class="space-y-4">
+          <img src="${photo.imageUrl}" alt="${photo.title}" class="w-full max-h-[60vh] object-contain rounded-2xl bg-black/60" />
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-accent uppercase tracking-wider">Uploaded by ${photo.author} • ${photo.date}</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">${photo.title}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">${photo.caption}</p>
+          <div class="pt-3 border-t border-white/10">
+            ${buildReactionBar('photo', photo)}
+          </div>
+        </div>
+      `;
+      openModal('viewerModal');
+    }
+
+    function submitNewPaper(e) {
+      e.preventDefault();
+      const title = document.getElementById('paperTitleInput').value.trim();
+      const category = document.getElementById('paperCategoryInput').value;
+      const summary = document.getElementById('paperSummaryInput').value.trim();
+      const content = document.getElementById('paperContentInput').value.trim();
+
+      const papers = getPapers();
+      papers.unshift({
+        id: 'paper-' + Date.now(),
+        title,
+        category,
+        summary,
+        content,
+        author: 'kaitho',
+        date: new Date().toISOString().split('T')[0],
+        reactions: { heart: 1, fire: 0, mindblown: 0 }
+      });
+      savePapers(papers);
+      closeModal('uploadPaperModal');
+      e.target.reset();
+      renderPapers();
+      showToast('Research paper published!');
+    }
+
+    function renderPapers() {
+      const grid = document.getElementById('papersGrid');
+      const papers = getPapers();
+
+      grid.innerHTML = papers.map(paper => `
+        <article class="glass-panel rounded-3xl p-6 border border-white/10 hover-glow-card flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-accent/15 text-accent border border-accent/30">
+                ${paper.category}
+              </span>
+              <span class="text-xs text-slate-400">${paper.date} • by <strong class="text-white">${paper.author}</strong></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white leading-snug mb-2">${paper.title}</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">${paper.summary}</p>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            ${buildReactionBar('paper', paper)}
+            <button onclick="openPaperReader('${paper.id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-accent hover:text-obsidian text-white transition-all flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Read Paper
+            </button>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openPaperReader(paperId) {
+      const paper = getPapers().find(p => p.id === paperId);
+      if (!paper) return;
+      document.getElementById('viewerContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/15 text-accent">${paper.category}</span>
+            <span class="text-xs text-slate-400">${paper.date} • owned by kaitho</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">${paper.title}</h2>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 italic">
+            ${paper.summary}
+          </div>
+          <div class="text-sm text-slate-200 leading-relaxed whitespace-pre-line font-sans pt-2">
+            ${paper.content}
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            ${buildReactionBar('paper', paper)}
+            <span class="text-xs text-accent font-semibold">flat earth • owned by kaitho</span>
+          </div>
+        </div>
+      `;
+      openModal('viewerModal');
+    }
+
+    function renderHomeHighlights() {
+      const latestPhoto = getPhotos()[0];
+      const latestPaper = getPapers()[0];
+
+      if (latestPhoto) {
+        document.getElementById('homeFeaturedPhoto').innerHTML = `
+          <div class="space-y-3">
+            <div class="h-48 rounded-2xl overflow-hidden cursor-pointer" onclick="openPhotoLightbox('${latestPhoto.id}')">
+              <img src="${latestPhoto.imageUrl}" alt="${latestPhoto.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h4 class="font-display font-bold text-white text-base">${latestPhoto.title}</h4>
+            <p class="text-xs text-slate-400 line-clamp-2">${latestPhoto.caption}</p>
+            ${buildReactionBar('photo', latestPhoto)}
+          </div>
+        `;
+      }
+
+      if (latestPaper) {
+        document.getElementById('homeFeaturedPaper').innerHTML = `
+          <div class="space-y-3 flex flex-col justify-between h-full">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accent/15 text-accent mb-2">${latestPaper.category}</span>
+              <h4 class="font-display font-bold text-white text-lg leading-snug mb-2">${latestPaper.title}</h4>
+              <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${latestPaper.summary}</p>
+            </div>
+            <div class="pt-3 flex items-center justify-between gap-2">
+              ${buildReactionBar('paper', latestPaper)}
+              <button onclick="openPaperReader('${latestPaper.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-accent hover:text-obsidian text-white transition-all">
+                Read →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * SETTINGS & CUSTOMIZATION
+     * ============================================================================
+     */
+    function setAccentTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName);
+      const settings = getSettings();
+      settings.theme = themeName;
+      saveSettings(settings);
+
+      document.querySelectorAll('.theme-option').forEach(btn => {
+        if (btn.dataset.themeBtn === themeName) {
+          btn.classList.add('border-accent', 'bg-white/10');
+        } else {
+          btn.classList.remove('border-accent', 'bg-white/10');
+        }
+      });
+      showToast(`Theme switched to ${themeName.toUpperCase()}`);
+    }
+
+    function toggleAnimations() {
+      const settings = getSettings();
+      settings.animations = !settings.animations;
+      saveSettings(settings);
+      applyAnimationState(settings.animations);
+    }
+
+    function applyAnimationState(enabled) {
+      const btn = document.getElementById('toggleAnimBtn');
+      const canvas = document.getElementById('bgCanvas');
+      if (enabled) {
+        btn.textContent = 'ON';
+        btn.classList.add('bg-accent', 'text-obsidian');
+        btn.classList.remove('bg-white/10', 'text-slate-300');
+        canvas.style.display = 'block';
+      } else {
+        btn.textContent = 'OFF';
+        btn.classList.remove('bg-accent', 'text-obsidian');
+        btn.classList.add('bg-white/10', 'text-slate-300');
+        canvas.style.display = 'none';
+      }
+    }
+
+    function saveSupabaseConfig() {
+      const settings = getSettings();
+      settings.supaUrl = document.getElementById('supaUrlInput').value.trim();
+      settings.supaKey = document.getElementById('supaKeyInput').value.trim();
+      saveSettings(settings);
+      showToast('Supabase config saved locally!');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEYS.PHOTOS);
+      localStorage.removeItem(STORAGE_KEYS.PAPERS);
+      localStorage.removeItem(STORAGE_KEYS.USER_REACTIONS);
+      renderHomeHighlights();
+      renderPhotos();
+      renderPapers();
+      showToast('Demo data restored to defaults!');
+    }
+
+    /**
+     * ============================================================================
+     * BACKGROUND CONSTELLATION PARTICLE ANIMATION
+     * ============================================================================
+     */
+    function initParticleCanvas() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(65, Math.floor((width * height) / 18000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 0.8
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      function animate() {
+        const settings = getSettings();
+        if (settings.animations) {
+          ctx.clearRect(0, 0, width, height);
+          const accentColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#00f0ff';
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = accentColor;
+            ctx.globalAlpha = 0.55;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 130) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = accentColor;
+                ctx.globalAlpha = (1 - dist / 130) * 0.16;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    /**
+     * ============================================================================
+     * INITIALIZATION ON WINDOW LOAD
+     * ============================================================================
+     */
+    window.onload = function () {
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      const settings = getSettings();
+      document.body.setAttribute('data-theme', settings.theme || 'cyan');
+      applyAnimationState(settings.animations !== false);
+      if (settings.supaUrl) document.getElementById('supaUrlInput').value = settings.supaUrl;
+      if (settings.supaKey) document.getElementById('supaKeyInput').value = settings.supaKey;
+
+      updateAuthUI();
+      navigateTo('home');
+      initParticleCanvas();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
