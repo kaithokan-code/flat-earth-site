@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flat Earth</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0d10;
+      color: #f3f4f6;
+      padding: 24px;
+    }
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #14181f;
+      border: 1px solid #262c36;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .status.ok { color: #22c55e; font-weight: 600; }
+    .status.err { color: #ef4444; font-weight: 600; }
+    input, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #303846;
+      background: #0d1015;
+      color: #fff;
+      margin-top: 8px;
+    }
+    button { cursor: pointer; background: #2563eb; border: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Flat Earth</h1>
+    <p>Supabase Status: <span id="status" class="status">Checking...</span></p>
+
+    <div id="auth-box">
+      <h3>Owner Login</h3>
+      <input id="email" type="email" value="kaithokan@gmail.com" placeholder="Owner Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="login-btn" type="button">Sign In</button>
+      <p id="auth-msg"></p>
+    </div>
+
+    <div id="owner-panel" class="hidden">
+      <h3>Owner Upload</h3>
+      <p>Logged in as: <strong id="user-email"></strong></p>
+      <input id="file-input" type="file" />
+      <button id="upload-btn" type="button">Upload File</button>
+      <button id="logout-btn" type="button">Sign Out</button>
+      <p id="upload-msg"></p>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://gxisfssnojrkcxoktqhc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_QuBMYjFBj86NvlfOzFLCJw_DkEDHNoE";
+    const OWNER_EMAIL = "kaithokan@gmail.com";
+    const BUCKET_NAME = "uploads"; // Supabase Storage bucket නමට සරිලන ලෙස වෙනස් කරන්න
+
+    const statusEl = document.getElementById("status");
+    const authBox = document.getElementById("auth-box");
+    const ownerPanel = document.getElementById("owner-panel");
+    const authMsg = document.getElementById("auth-msg");
+    const uploadMsg = document.getElementById("upload-msg");
+
+    let sb = null;
+
+    function initSupabase() {
+      if (!window.supabase || !SUPABASE_URL || SUPABASE_KEY.length <= 20) {
+        statusEl.textContent = "Not Connected";
+        statusEl.className = "status err";
+        return;
+      }
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      statusEl.textContent = "Connected";
+      statusEl.className = "status ok";
+      checkSession();
+    }
+
+    async function checkSession() {
+      const { data } = await sb.auth.getSession();
+      const user = data?.session?.user;
+      if (user && user.email?.toLowerCase() === OWNER_EMAIL.toLowerCase()) {
+        document.getElementById("user-email").textContent = user.email;
+        authBox.classList.add("hidden");
+        ownerPanel.classList.remove("hidden");
+      } else {
+        authBox.classList.remove("hidden");
+        ownerPanel.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("login-btn").addEventListener("click", async () => {
+      authMsg.textContent = "Signing in...";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        authMsg.textContent = error.message;
+      } else {
+        authMsg.textContent = "";
+        await checkSession();
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      await checkSession();
+    });
+
+    document.getElementById("upload-btn").addEventListener("click", async () => {
+      const file = document.getElementById("file-input").files[0];
+      if (!file) {
+        uploadMsg.textContent = "File එකක් තෝරන්න.";
+        return;
+      }
+      const path = `${Date.now()}_${file.name}`;
+      const { error } = await sb.storage.from(BUCKET_NAME).upload(path, file);
+      uploadMsg.textContent = error ? error.message : `Uploaded: ${path}`;
+    });
+
+    initSupabase();
+  </script>
+</body>
+</html>
